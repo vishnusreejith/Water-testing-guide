@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Water Testing Guide</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+        }
+        #intro-screen h1 {
+            font-family: 'Poppins', sans-serif;
+        }
+        .tab-button {
+            transition: all 0.2s ease;
+            border-bottom: 4px solid transparent;
+        }
+        .tab-button.active.why-test-active { border-bottom-color: #3b82f6; color: #3b82f6; background-color: #eff6ff; }
+        .tab-button.active.when-to-test-active { border-bottom-color: #f59e0b; color: #f59e0b; background-color: #fffbeb; }
+        .tab-button.active.how-to-collect-active { border-bottom-color: #22c55e; color: #22c55e; background-color: #f0fdf4; }
+        .tab-button.active.protect-well-active { border-bottom-color: #8b5cf6; color: #8b5cf6; background-color: #f5f3ff; }
+        .tab-button.active.interpret-results-active { border-bottom-color: #ef4444; color: #ef4444; background-color: #fef2f2; }
+        
+        .tab-button:hover:not(.active) {
+            background-color: #f1f5f9;
+            color: #334155;
+        }
+        .content-section { display: none; }
+        .content-section.active { display: block; animation: fadeIn 0.5s ease-in-out; }
+        .info-card {
+            background-color: white;
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.05), 0 1px 2px -1px rgb(0 0 0 / 0.05);
+            transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+            border: 1px solid #e5e7eb;
+        }
+        .info-card:hover { transform: translateY(-5px); box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1); }
+        .result-good { color: #15803d; background-color: #f0fdf4; border-left: 4px solid #22c55e; }
+        .result-warning { color: #a16207; background-color: #fefce8; border-left: 4px solid #f59e0b; }
+        .result-bad { color: #b91c1c; background-color: #fef2f2; border-left: 4px solid #ef4444; }
+        
+        .accordion-header { cursor: pointer; transition: background-color 0.2s; border-radius: 0.375rem; }
+        .accordion-header:hover { background-color: #f8fafc; }
+        .accordion-content { max-height: 0; overflow: hidden; transition: max-height 0.4s ease-in-out; }
+        .accordion-item.active .accordion-content { max-height: 600px; }
+        .accordion-item.active .accordion-header { background-color: #eff6ff; }
+        .accordion-item.active .accordion-arrow { transform: rotate(180deg); color: #2563eb;}
+        .accordion-arrow { transition: transform 0.3s, color 0.3s; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes fadeOut { from { opacity: 1; } to { opacity: 0; display: none; } }
+        @keyframes text-pop-in { 0% { opacity: 0; transform: translateY(20px); } 100% { opacity: 1; transform: translateY(0); } }
+
+        .animated-icon { animation: icon-pop-in 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; opacity: 0; transform: scale(0.5); }
+        @keyframes icon-pop-in { to { opacity: 1; transform: scale(1); } }
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <!-- Intro Screen -->
+    <div id="intro-screen" class="flex flex-col items-center justify-center min-h-screen text-center p-4 bg-gradient-to-br from-blue-200 via-cyan-200 to-blue-300 text-white">
+        <div class="mb-6">
+            <svg class="w-24 h-24 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"></path></svg>
+        </div>
+        <h1 class="text-5xl md:text-7xl font-bold text-white mb-4" style="animation: text-pop-in 1s ease-out;">Water Testing Guide</h1>
+        <p class="text-lg md:text-xl max-w-2xl mb-8" style="animation: text-pop-in 1.2s ease-out;">A resource for ensuring safe and clean well water.</p>
+        <button id="start-btn" class="bg-white text-blue-600 font-bold text-xl py-3 px-8 rounded-full shadow-lg hover:bg-gray-100 transform hover:scale-110 transition-transform duration-300" style="animation: text-pop-in 1.4s ease-out;">
+            Get Started
+        </button>
+    </div>
+    
+    <!-- Main App Container -->
+    <div id="app-container" class="container mx-auto p-4 md:p-8" style="display: none;">
+        <!-- Header -->
+        <header class="text-center mb-10">
+            <h1 class="text-4xl md:text-5xl font-bold text-gray-800">Private Well Water Testing Guide</h1>
+            <p class="mt-2 text-lg text-gray-600">A resource for collecting samples and understanding results.</p>
+        </header>
+
+        <!-- Tabs Navigation -->
+        <div class="mb-8 border-b border-gray-200">
+            <nav class="flex flex-wrap -mb-px justify-center" aria-label="Tabs">
+                <button class="tab-button active why-test-active w-full sm:w-auto text-center font-medium text-lg p-4 rounded-t-lg" data-tab="why-test">Contaminants & Risks</button>
+                <button class="tab-button w-full sm:w-auto text-center font-medium text-lg p-4 rounded-t-lg" data-tab="when-to-test">When to Test</button>
+                <button class="tab-button w-full sm:w-auto text-center font-medium text-lg p-4 rounded-t-lg" data-tab="how-to-collect">Sample Collection</button>
+                <button class="tab-button w-full sm:w-auto text-center font-medium text-lg p-4 rounded-t-lg" data-tab="protect-well">Well Protection</button>
+                <button class="tab-button w-full sm:w-auto text-center font-medium text-lg p-4 rounded-t-lg" data-tab="interpret-results">Interpret Results</button>
+            </nav>
+        </div>
+
+        <!-- Content Sections -->
+        <main>
+             <!-- Why Test? Section -->
+            <section id="why-test" class="content-section active">
+                <h2 class="text-3xl font-bold mb-8 text-center text-gray-700">Potential Contaminants and Health Risks</h2>
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div class="info-card">
+                        <div class="flex items-center mb-3">
+                            <div class="p-2 bg-blue-100 rounded-full mr-4 animated-icon"><svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v4.517l1.557 1.557A4 4 0 0113 18H5a4 4 0 011.943-3.443L8 12.983V5l-1-1z"></path></svg></div>
+                            <h3 class="font-bold text-xl text-gray-800">Microbiologicals</h3>
+                        </div>
+                        <p><strong>Sources:</strong> Septic system seepage, agricultural runoff.</p>
+                        <p><strong>Risks:</strong> Gastrointestinal illnesses (e.g., diarrhea, vomiting, cramps).</p>
+                        <p class="mt-2"><strong>Common Treatment:</strong> UV disinfection, shock chlorination, boiling water.</p>
+                    </div>
+                     <div class="info-card">
+                        <div class="flex items-center mb-3">
+                            <div class="p-2 bg-green-100 rounded-full mr-4 animated-icon" style="animation-delay: 0.1s;"><svg class="w-6 h-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 18.657A8 8 0 016.343 7.343S7 9 9 10m-5 5s2 1 3 3m7-11a8 8 0 11-14 0 8 8 0 0114 0z"></path></svg></div>
+                            <h3 class="font-bold text-xl text-gray-800">Nitrates & Nitrites</h3>
+                        </div>
+                        <p><strong>Sources:</strong> Fertilizer runoff, animal waste, sewage.</p>
+                        <p><strong>Risks:</strong> Dangerous for infants ("blue baby syndrome").</p>
+                        <p class="mt-2"><strong>Common Treatment:</strong> Reverse osmosis (RO), distillation, ion exchange.</p>
+                    </div>
+                    <div class="info-card">
+                        <div class="flex items-center mb-3">
+                            <div class="p-2 bg-yellow-100 rounded-full mr-4 animated-icon" style="animation-delay: 0.2s;"><svg class="w-6 h-6 text-yellow-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9V3m0 18a9 9 0 009-9m-9 9a9 9 0 00-9-9"></path></svg></div>
+                            <h3 class="font-bold text-xl text-gray-800">Heavy Metals</h3>
+                        </div>
+                        <p><strong>Sources:</strong> Plumbing corrosion, natural geology, pollution.</p>
+                        <p><strong>Risks:</strong> Organ damage, developmental issues, cancer.</p>
+                        <p class="mt-2"><strong>Common Treatment:</strong> RO, distillation, specific adsorption media filters.</p>
+                    </div>
+                    <div class="info-card">
+                        <div class="flex items-center mb-3">
+                            <div class="p-2 bg-purple-100 rounded-full mr-4 animated-icon" style="animation-delay: 0.3s;"><svg class="w-6 h-6 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg></div>
+                            <h3 class="font-bold text-xl text-gray-800">Organic Chemicals (VOCs)</h3>
+                        </div>
+                        <p><strong>Sources:</strong> Fuel spills, industrial discharge, solvents, pesticides.</p>
+                        <p><strong>Risks:</strong> Damage to liver, kidneys, and nervous system.</p>
+                        <p class="mt-2"><strong>Common Treatment:</strong> Activated carbon filtration.</p>
+                    </div>
+                    <div class="info-card">
+                        <div class="flex items-center mb-3">
+                            <div class="p-2 bg-red-100 rounded-full mr-4 animated-icon" style="animation-delay: 0.4s;"><svg class="w-6 h-6 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg></div>
+                            <h3 class="font-bold text-xl text-gray-800">Radionuclides</h3>
+                        </div>
+                        <p><strong>Sources:</strong> Naturally occurring in bedrock (uranium, radon).</p>
+                        <p><strong>Risks:</strong> Increased cancer risk, kidney toxicity.</p>
+                        <p class="mt-2"><strong>Common Treatment:</strong> RO or ion exchange; aeration systems for radon.</p>
+                    </div>
+                    <div class="info-card">
+                         <div class="flex items-center mb-3">
+                            <div class="p-2 bg-indigo-100 rounded-full mr-4 animated-icon" style="animation-delay: 0.5s;"><svg class="w-6 h-6 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path></svg></div>
+                            <h3 class="font-bold text-xl text-gray-800">Fluoride</h3>
+                        </div>
+                        <p><strong>Sources:</strong> Naturally present in many aquifers.</p>
+                        <p><strong>Risks:</strong> High levels can cause skeletal and dental fluorosis.</p>
+                        <p class="mt-2"><strong>Common Treatment:</strong> RO, activated alumina filters, distillation.</p>
+                    </div>
+                    <div class="info-card">
+                         <div class="flex items-center mb-3">
+                            <div class="p-2 bg-teal-100 rounded-full mr-4 animated-icon" style="animation-delay: 0.6s;"><svg class="w-6 h-6 text-teal-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.373 3.373 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path></svg></div>
+                            <h3 class="font-bold text-xl text-gray-800">BOD & COD</h3>
+                        </div>
+                        <p><strong>Sources:</strong> Organic pollution from sewage, septic leaks, runoff.</p>
+                        <p><strong>Risks:</strong> Indicates organic pollution; not a direct health risk but depletes oxygen and suggests other contaminants are present.</p>
+                        <p class="mt-2"><strong>Common Treatment:</strong> Aeration, activated carbon, advanced oxidation.</p>
+                    </div>
+                     <div class="info-card">
+                         <div class="flex items-center mb-3">
+                            <div class="p-2 bg-orange-100 rounded-full mr-4 animated-icon" style="animation-delay: 0.7s;"><svg class="w-6 h-6 text-orange-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg></div>
+                            <h3 class="font-bold text-xl text-gray-800">Alkalinity & Salinity</h3>
+                        </div>
+                        <p><strong>Sources:</strong> Natural geology, road salt runoff, seawater intrusion.</p>
+                        <p><strong>Risks:</strong> High levels cause unpleasant taste. High alkalinity can cause scaling. Salinity can damage appliances.</p>
+                        <p class="mt-2"><strong>Common Treatment:</strong> Reverse osmosis, distillation.</p>
+                    </div>
+                     <div class="info-card">
+                         <div class="flex items-center mb-3">
+                            <div class="p-2 bg-cyan-100 rounded-full mr-4 animated-icon" style="animation-delay: 0.8s;"><svg class="w-6 h-6 text-cyan-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"></path></svg></div>
+                            <h3 class="font-bold text-xl text-gray-800">Turbidity & Phosphate</h3>
+                        </div>
+                        <p><strong>Sources:</strong> Runoff, soil erosion, wastewater, fertilizers.</p>
+                        <p><strong>Risks:</strong> Cloudy water (turbidity) can shield pathogens. Phosphate is a nutrient that can promote bacterial growth.</p>
+                        <p class="mt-2"><strong>Common Treatment:</strong> Sediment filters, coagulation, RO for phosphate.</p>
+                    </div>
+                    <div class="info-card">
+                        <div class="flex items-center mb-3">
+                            <div class="p-2 bg-pink-100 rounded-full mr-4 animated-icon" style="animation-delay: 0.9s;"><svg class="w-6 h-6 text-pink-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M15 21v-2a6 6 0 00-6-6H6"></path></svg></div>
+                            <h3 class="font-bold text-xl text-gray-800">Naegleria fowleri (PAM)</h3>
+                        </div>
+                        <p><strong>Sources:</strong> Naturally occurs in warm freshwater (lakes, rivers, soil, and poorly maintained wells/pipes).</p>
+                        <p><strong>Risks:</strong> Causes Primary Amoebic Meningoencephalitis, a rare but nearly always fatal brain infection. Infection occurs when contaminated water enters the nose, NOT from drinking.</p>
+                        <p class="mt-2"><strong>Prevention:</strong> Maintain adequate disinfectant levels (e.g., chlorine). Avoid submerging your head or allowing warm, untreated water to go up your nose during bathing or recreation.</p>
+                    </div>
+                </div>
+            </section>
+            <!-- When to Test Section -->
+            <section id="when-to-test" class="content-section">
+                 <div class="text-center mb-8">
+                     <h2 class="text-3xl font-bold">Recommended Testing Frequency</h2>
+                </div>
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="info-card">
+                        <div class="flex items-center mb-3">
+                            <div class="p-2 bg-yellow-100 rounded-full mr-4"><svg class="w-6 h-6 text-yellow-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg></div>
+                            <h3 class="font-bold text-xl mb-1 text-gray-800">Annual Baseline Testing</h3>
+                        </div>
+                        <p class="mb-4">The CDC recommends testing your well annually for these key water quality indicators:</p>
+                        <ul class="list-disc list-inside space-y-2">
+                            <li><strong>Total Coliform Bacteria:</strong> A primary indicator of surface contamination.</li>
+                            <li><strong>Nitrates:</strong> An indicator of contamination from agricultural or septic sources.</li>
+                            <li><strong>Total Dissolved Solids (TDS):</strong> A measure of the total concentration of dissolved substances.</li>
+                            <li><strong>pH Level:</strong> Indicates the acidity or alkalinity of the water, which affects plumbing.</li>
+                        </ul>
+                    </div>
+                    <div class="info-card">
+                        <div class="flex items-center mb-3">
+                            <div class="p-2 bg-yellow-100 rounded-full mr-4"><svg class="w-6 h-6 text-yellow-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg></div>
+                            <h3 class="font-bold text-xl mb-1 text-gray-800">Test When Conditions Change</h3>
+                        </div>
+                        <p class="mb-4">Test your water more frequently or for additional contaminants if any of the following apply:</p>
+                        <div id="conditions-checklist" class="space-y-3">
+                            <div><label class="flex items-center cursor-pointer"><input type="checkbox" data-test="Coliform bacteria" class="mr-3 h-5 w-5 rounded text-yellow-600 focus:ring-yellow-500"> Recurring gastrointestinal illness.</label></div>
+                            <div><label class="flex items-center cursor-pointer"><input type="checkbox" data-test="pH, lead, copper" class="mr-3 h-5 w-5 rounded text-yellow-600 focus:ring-yellow-500"> Household has lead pipes or old plumbing.</label></div>
+                            <div><label class="flex items-center cursor-pointer"><input type="checkbox" data-test="Nitrate, pesticides, coliform bacteria" class="mr-3 h-5 w-5 rounded text-yellow-600 focus:ring-yellow-500"> Near intensive agricultural activity.</label></div>
+                            <div><label class="flex items-center cursor-pointer"><input type="checkbox" data-test="Volatile organic compounds (VOCs)" class="mr-3 h-5 w-5 rounded text-yellow-600 focus:ring-yellow-500"> Nearby fuel tank or chemical spill.</label></div>
+                             <div><label class="flex items-center cursor-pointer"><input type="checkbox" data-test="Iron, copper, manganese" class="mr-3 h-5 w-5 rounded text-yellow-600 focus:ring-yellow-500"> Staining of laundry or fixtures.</label></div>
+                            <div><label class="flex items-center cursor-pointer"><input type="checkbox" data-test="Chloride, TDS, sodium" class="mr-3 h-5 w-5 rounded text-yellow-600 focus:ring-yellow-500"> Water has a salty taste.</label></div>
+                        </div>
+                         <div id="test-recommendation" class="mt-4 p-4 bg-yellow-50 rounded-lg hidden transition-all duration-300">
+                            <h4 class="font-bold text-yellow-800">Based on your selection, consider testing for:</h4>
+                            <p id="test-list" class="text-yellow-900"></p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- How to Collect a Sample Section -->
+            <section id="how-to-collect" class="content-section">
+                <h2 class="text-3xl font-bold mb-8 text-center">Proper Sample Collection Procedures</h2>
+                <div class="max-w-4xl mx-auto space-y-8">
+                    <div class="info-card">
+                        <div class="flex items-center mb-3">
+                            <div class="p-2 bg-green-100 rounded-full mr-4"><svg class="w-6 h-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"></path></svg></div>
+                            <h3 class="font-bold text-2xl text-gray-800">General Sampling Protocol</h3>
+                        </div>
+                        <p class="mb-4">Following these steps is critical for accurate results. Always wear clean gloves when handling sample containers.</p>
+                        <ol class="list-decimal list-inside space-y-3">
+                            <li>Obtain a sample collection kit from a certified laboratory. It will contain the correct bottles and preservatives.</li>
+                            <li>Select a cold water, non-swivel faucet for sampling. Remove any aerators, screens, or hoses. The bathtub faucet is often a good choice.</li>
+                            <li>Flush the water line by running cold water at full flow for 3-5 minutes, or until the water temperature stabilizes. <strong>(Important Exception: Do NOT flush for Lead & Copper "first-draw" samples).</strong></li>
+                            <li>Reduce the water flow to a gentle, non-splashing stream about the width of a pencil.</li>
+                            <li>Follow the specific instructions for each analyte below. Do not touch the inside of the bottle or cap.</li>
+                            <li>Tightly cap each bottle immediately after collection.</li>
+                            <li>Label each bottle clearly and complete the chain of custody form provided by the lab.</li>
+                            <li>Place samples in a cooler with ice immediately. Deliver to the laboratory within the specified holding times.</li>
+                        </ol>
+                    </div>
+                    
+                    <div class="info-card">
+                        <div class="flex items-center mb-3">
+                            <div class="p-2 bg-green-100 rounded-full mr-4"><svg class="w-6 h-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 13l-7 7-7-7m14-8l-7 7-7-7"></path></svg></div>
+                            <h3 class="font-bold text-2xl text-gray-800">Specific Collection Instructions</h3>
+                        </div>
+                        <div id="accordion-container" class="space-y-2 mt-4"></div>
+                    </div>
+                </div>
+            </section>
+            <!-- Protect Your Well Section -->
+            <section id="protect-well" class="content-section">
+                <h2 class="text-3xl font-bold mb-8 text-center">Well Protection and Maintenance</h2>
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="info-card">
+                        <div class="flex items-center mb-3">
+                            <div class="p-2 bg-purple-100 rounded-full mr-4"><svg class="w-6 h-6 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg></div>
+                            <h3 class="font-bold text-xl mb-1 text-gray-800">Preventive Maintenance</h3>
+                        </div>
+                        <ul class="list-disc list-inside space-y-2">
+                            <li><strong>Annual Inspection:</strong> Visually inspect the wellhead. Ensure the cap is secure, watertight, and the casing is free of cracks or damage.</li>
+                            <li><strong>Maintain Clear Area:</strong> Grade the surrounding land to slope away from the well. Keep potential contaminants like pesticides, fertilizers, and motor oil at least 50 feet away.</li>
+                            <li><strong>Septic System Care:</strong> Regularly inspect and pump your septic system to prevent bacterial contamination of groundwater.</li>
+                            <li><strong>Avoid Backflow:</strong> Never place a hose end in a container of chemicals or on the ground while it is attached to an active water line.</li>
+                             <li><strong>Keep Records:</strong> Maintain a detailed log of all well testing, inspections, and maintenance activities for future reference.</li>
+                        </ul>
+                    </div>
+                    <div class="info-card">
+                        <div class="flex items-center mb-3">
+                            <div class="p-2 bg-purple-100 rounded-full mr-4"><svg class="w-6 h-6 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 6l3 1m0 0l-3 9a5.002 5.002 0 006.001 0M6 7l3 9M6 7l6-2m6 2l3-1m-3 1l-3 9a5.002 5.002 0 006.001 0M18 7l3 9m-3-9l-6-2m0-2v2m0 16V5m0 16H9m3 0h3"></path></svg></div>
+                            <h3 class="font-bold text-xl mb-1 text-gray-800">Actions After a Flood</h3>
+                        </div>
+                         <p class="mb-4">Floodwater can introduce dangerous contaminants. <strong>Assume the water is unsafe until professionally tested.</strong></p>
+                        <ol class="list-decimal list-inside space-y-2">
+                            <li>Avoid using the well pump during a flood to prevent electrical shock.</li>
+                            <li>After floodwaters recede, have a qualified well contractor inspect the well, pump, and electrical systems.</li>
+                            <li>Disinfect the well and plumbing system using a "shock chlorination" procedure. Consult your local health department or a professional for guidance.</li>
+                            <li>Thoroughly flush the system until the chlorine odor is no longer detectable.</li>
+                            <li>Test the water for total coliform bacteria to confirm it is safe before resuming consumption.</li>
+                        </ol>
+                    </div>
+                </div>
+            </section>
+            <!-- Interpret Your Results Section -->
+            <section id="interpret-results" class="content-section">
+                <h2 class="text-3xl font-bold mb-2 text-center">Interpret Your Laboratory Results</h2>
+                <p class="text-center text-gray-600 mb-6">Enter values from your lab report to compare against standards.</p>
+                <div class="max-w-4xl mx-auto bg-white p-6 rounded-lg shadow-lg">
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-6">
+                        <div><label for="arsenic" class="block font-medium">Arsenic (mg/L)</label><input type="number" id="arsenic" step="0.001" placeholder="e.g., 0.005" class="w-full p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-red-500 focus:border-red-500"></div>
+                        <div><label for="lead" class="block font-medium">Lead (mg/L)</label><input type="number" id="lead" step="0.001" placeholder="e.g., 0.010" class="w-full p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-red-500 focus:border-red-500"></div>
+                        <div><label for="nitrate" class="block font-medium">Nitrate (mg/L)</label><input type="number" id="nitrate" step="any" placeholder="e.g., 5" class="w-full p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-red-500 focus:border-red-500"></div>
+                        <div><label for="ph" class="block font-medium">pH</label><input type="number" id="ph" step="0.1" placeholder="e.g., 6.8" class="w-full p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-red-500 focus:border-red-500"></div>
+                        <div><label for="copper" class="block font-medium">Copper (mg/L)</label><input type="number" id="copper" step="any" placeholder="e.g., 0.8" class="w-full p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-red-500 focus:border-red-500"></div>
+                        <div><label for="manganese" class="block font-medium">Manganese (mg/L)</label><input type="number" id="manganese" step="any" placeholder="e.g., 0.1" class="w-full p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-red-500 focus:border-red-500"></div>
+                        <div><label for="turbidity" class="block font-medium">Turbidity (NTU)</label><input type="number" id="turbidity" step="any" placeholder="e.g., 0.5" class="w-full p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-red-500 focus:border-red-500"></div>
+                        <div><label for="alkalinity" class="block font-medium">Alkalinity (mg/L)</label><input type="number" id="alkalinity" step="any" placeholder="e.g., 50" class="w-full p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-red-500 focus:border-red-500"></div>
+                        <div><label for="salinity" class="block font-medium">Salinity (mg/L)</label><input type="number" id="salinity" step="any" placeholder="e.g., 200" class="w-full p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-red-500 focus:border-red-500"></div>
+                        <div><label for="phosphate" class="block font-medium">Phosphate (mg/L)</label><input type="number" id="phosphate" step="any" placeholder="e.g., 0.05" class="w-full p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-red-500 focus:border-red-500"></div>
+                        <div><label for="bod" class="block font-medium">BOD (mg/L)</label><input type="number" id="bod" step="any" placeholder="e.g., 1" class="w-full p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-red-500 focus:border-red-500"></div>
+                        <div><label for="cod" class="block font-medium">COD (mg/L)</label><input type="number" id="cod" step="any" placeholder="e.g., 8" class="w-full p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-red-500 focus:border-red-500"></div>
+                    </div>
+                    <button id="interpret-btn" class="w-full bg-red-600 text-white font-bold py-3 px-4 rounded-md hover:bg-red-700 transition duration-300 transform hover:scale-105">Analyze Results</button>
+                </div>
+                <div id="results-output" class="max-w-4xl mx-auto mt-6"></div>
+            </section>
+        </main>
+    </div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const introScreen = document.getElementById('intro-screen');
+        const appContainer = document.getElementById('app-container');
+        const startBtn = document.getElementById('start-btn');
+        
+        startBtn.addEventListener('click', () => {
+            introScreen.style.animation = 'fadeOut 0.5s forwards';
+            setTimeout(() => {
+                introScreen.style.display = 'none';
+                appContainer.style.display = 'block';
+                appContainer.style.animation = 'fadeIn 0.5s forwards';
+            }, 500);
+        });
+
+        const tabs = document.querySelectorAll('.tab-button');
+        const contentSections = document.querySelectorAll('.content-section');
+        const tabColors = {
+            'why-test': 'why-test-active',
+            'when-to-test': 'when-to-test-active',
+            'how-to-collect': 'how-to-collect-active',
+            'protect-well': 'protect-well-active',
+            'interpret-results': 'interpret-results-active',
+        }
+
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                tabs.forEach(t => {
+                    t.classList.remove('active', ...Object.values(tabColors));
+                });
+                const tabName = tab.dataset.tab;
+                tab.classList.add('active', tabColors[tabName]);
+
+                contentSections.forEach(section => {
+                    section.classList.remove('active');
+                    if (section.id === tabName) {
+                        section.classList.add('active');
+                    }
+                });
+            });
+        });
+
+        const checklist = document.getElementById('conditions-checklist');
+        if (checklist) {
+            const recommendationBox = document.getElementById('test-recommendation');
+            const testList = document.getElementById('test-list');
+            checklist.addEventListener('change', () => {
+                const checkedBoxes = checklist.querySelectorAll('input[type="checkbox"]:checked');
+                const tests = new Set();
+                checkedBoxes.forEach(box => {
+                    box.dataset.test.split(',').forEach(t => tests.add(t.trim()));
+                });
+
+                if (tests.size > 0) {
+                    testList.textContent = Array.from(tests).join(', ');
+                    recommendationBox.classList.remove('hidden');
+                } else {
+                    recommendationBox.classList.add('hidden');
+                }
+            });
+        }
+
+        const instructionsData = {
+            bacteria: { 
+                title: 'Total Coliform & E. coli', 
+                bottle: 'Sterile 125mL plastic bottle containing Sodium Thiosulfate (preservative for chlorinated water).', 
+                procedure: 'Do NOT rinse the bottle. Open the bottle aseptically just before sampling and do not set the cap down or touch the inside. Fill to the 100mL line, leaving a one-inch headspace for mixing. Cap immediately.', 
+                holding: 'Maximum 30 hours. Must be kept cool (below 10°C) during transit, but not frozen.' 
+            },
+            metals: { 
+                title: 'Metals (Lead, Copper, Arsenic, etc.)', 
+                bottle: '1000mL wide-mouth plastic bottle.', 
+                procedure: '<strong>For Lead/Copper:</strong> Use a "first-draw" sample. The water must be stagnant in the pipes for at least 6 hours (e.g., first thing in the morning). Do NOT flush the tap. Do NOT remove the aerator. <br><strong>For Other Metals (Arsenic, etc.):</strong> Flush the cold water tap for 3-5 minutes before collecting the sample. If bottle does not contain preservative, rinse it three times with sample water before filling.', 
+                holding: '6 months if preserved with Nitric Acid (to pH <2). If unpreserved, must be delivered to lab for preservation within 14 days.' 
+            },
+            vocs: { 
+                title: 'Volatile Organic Compounds (VOCs)', 
+                bottle: 'Two 40mL glass VOA (Volatile Organic Analysis) vials with Teflon septum caps.', 
+                procedure: 'Vials contain a preservative (usually HCl); do NOT rinse. Fill vials slowly by letting water flow down the inside to minimize aeration. Fill until the water forms a convex meniscus (a dome) above the rim. Carefully screw the cap on to avoid trapping air. Invert the vial and tap it to ensure NO air bubbles are present. If bubbles exist, uncap, add more water, and reseal. Collect two vials per location.', 
+                holding: '14 days. Must be kept cool (≤ 4°C) and protected from light.' 
+            },
+            nutrients: { 
+                title: 'Nutrients (Nitrates, Phosphates, etc.)', 
+                bottle: 'Plastic or glass bottle (typically 250mL).', 
+                procedure: 'If bottle is unpreserved, rinse it and the cap three times with the sample water before filling. Fill to within one to two inches from the top.', 
+                holding: '48 hours if unpreserved and kept cool (≤ 4°C). 28 days if preserved with Sulfuric Acid (H₂SO₄).' 
+            },
+            pam: { 
+                title: 'Naegleria fowleri (PAM)',
+                bottle: 'Varies based on laboratory method. Testing is highly specialized.',
+                procedure: 'Testing for <em>Naegleria fowleri</em> is not a routine procedure for homeowners and requires specialized laboratory techniques (e.g., PCR, culture). If you have a specific concern due to water temperature consistently above 80°F (27°C) and a known risk in your area, contact your local or state public health department. They can provide guidance on whether testing is warranted and arrange for proper sample collection by trained personnel.',
+                holding: 'Prevention through proper well maintenance and disinfection is the primary strategy. Testing is typically only performed as part of a public health investigation.'
+            },
+        };
+
+        const accordionContainer = document.getElementById('accordion-container');
+        if (accordionContainer) {
+            accordionContainer.innerHTML = '';
+            Object.values(instructionsData).forEach((data) => {
+                const item = document.createElement('div');
+                item.classList.add('accordion-item', 'border', 'border-gray-200', 'rounded-lg', 'overflow-hidden');
+                item.innerHTML = `
+                    <div class="accordion-header flex justify-between items-center p-4">
+                        <h4 class="font-semibold text-lg text-gray-700">${data.title}</h4>
+                        <svg class="w-6 h-6 accordion-arrow text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </div>
+                    <div class="accordion-content px-4">
+                        <div class="py-4 border-t border-gray-200 space-y-3 text-gray-600">
+                            <p><strong><span class="font-medium text-gray-800">Bottle:</span></strong> ${data.bottle}</p>
+                            <p><strong><span class="font-medium text-gray-800">Procedure:</span></strong> ${data.procedure}</p>
+                            <p><strong><span class="font-medium text-gray-800">Holding Time / Storage:</span></strong> ${data.holding}</p>
+                        </div>
+                    </div>
+                `;
+                accordionContainer.appendChild(item);
+            });
+
+            accordionContainer.addEventListener('click', (e) => {
+                const header = e.target.closest('.accordion-header');
+                if (!header) return;
+                const item = header.parentElement;
+                 if (item.classList.contains('active')) {
+                    item.classList.remove('active');
+                } else {
+                    accordionContainer.querySelectorAll('.accordion-item').forEach(el => el.classList.remove('active'));
+                    item.classList.add('active');
+                }
+            });
+        }
+
+        const interpretBtn = document.getElementById('interpret-btn');
+        if (interpretBtn) {
+            const resultsOutput = document.getElementById('results-output');
+            const limits = {
+                arsenic: { limit: 0.01, name: 'Arsenic' },
+                lead: { limit: 0.015, name: 'Lead (Action Level)' },
+                nitrate: { limit: 10, name: 'Nitrate' },
+                ph: { low: 6.5, high: 8.5, name: 'pH' },
+                copper: { limit: 1.3, name: 'Copper (Action Level)' },
+                manganese: { limit: 0.05, name: 'Manganese (Health Advisory)' },
+                turbidity: { warn: 1, limit: 5, name: 'Turbidity' },
+                alkalinity: { low: 20, high: 200, name: 'Alkalinity' },
+                salinity: { limit: 500, name: 'Salinity (as TDS)' },
+                phosphate: { limit: 0.1, name: 'Phosphate' },
+                bod: { limit: 2, name: 'BOD' },
+                cod: { limit: 10, name: 'COD' }
+            };
+
+            interpretBtn.addEventListener('click', () => {
+                resultsOutput.innerHTML = '';
+                const inputs = [
+                    { id: 'arsenic', value: parseFloat(document.getElementById('arsenic').value) },
+                    { id: 'lead', value: parseFloat(document.getElementById('lead').value) },
+                    { id: 'nitrate', value: parseFloat(document.getElementById('nitrate').value) },
+                    { id: 'ph', value: parseFloat(document.getElementById('ph').value) },
+                    { id: 'copper', value: parseFloat(document.getElementById('copper').value) },
+                    { id: 'manganese', value: parseFloat(document.getElementById('manganese').value) },
+                    { id: 'turbidity', value: parseFloat(document.getElementById('turbidity').value) },
+                    { id: 'alkalinity', value: parseFloat(document.getElementById('alkalinity').value) },
+                    { id: 'salinity', value: parseFloat(document.getElementById('salinity').value) },
+                    { id: 'phosphate', value: parseFloat(document.getElementById('phosphate').value) },
+                    { id: 'bod', value: parseFloat(document.getElementById('bod').value) },
+                    { id: 'cod', value: parseFloat(document.getElementById('cod').value) },
+                ];
+
+                let hasInput = false;
+                inputs.forEach(input => {
+                    if (!isNaN(input.value)) {
+                        hasInput = true;
+                        let resultHtml = '';
+                        const standard = limits[input.id];
+                        
+                        if (input.id === 'ph' || input.id === 'alkalinity') {
+                            if (input.value >= standard.low && input.value <= standard.high) {
+                                resultHtml = createResultCard('good', standard.name, `Your result of ${input.value} is within the recommended range (${standard.low}-${standard.high}).`);
+                            } else {
+                                resultHtml = createResultCard('bad', standard.name, `Your result of ${input.value} is outside the recommended range (${standard.low}-${standard.high}).`);
+                            }
+                        } else if (input.id === 'turbidity') {
+                             if (input.value > standard.limit) {
+                                resultHtml = createResultCard('bad', standard.name, `Your result of ${input.value} NTU exceeds the limit of ${standard.limit} NTU. This can interfere with disinfection.`);
+                            } else if (input.value > standard.warn) {
+                                resultHtml = createResultCard('warning', standard.name, `Your result of ${input.value} NTU is above the ideal level of ${standard.warn} NTU.`);
+                            } else {
+                                resultHtml = createResultCard('good', standard.name, `Your result of ${input.value} NTU is within the ideal range.`);
+                            }
+                        }
+                        else {
+                            if (input.value > standard.limit) {
+                               resultHtml = createResultCard('bad', standard.name, `Your result of ${input.value} mg/L exceeds the standard of ${standard.limit} mg/L. Further action is recommended.`);
+                            } else if (standard.warn && input.value > standard.warn) {
+                                resultHtml = createResultCard('warning', standard.name, `Your result of ${input.value} mg/L is approaching the standard of ${standard.limit} mg/L.`);
+                            }
+                            else {
+                               resultHtml = createResultCard('good', standard.name, `Your result of ${input.value} mg/L is below the standard of ${standard.limit} mg/L.`);
+                            }
+                        }
+                        resultsOutput.innerHTML += resultHtml;
+                    }
+                });
+                if (!hasInput) {
+                    resultsOutput.innerHTML = '<div class="p-4 bg-yellow-100 text-yellow-800 rounded-md">Please enter at least one value to analyze.</div>';
+                }
+            });
+
+            function createResultCard(type, name, message) {
+                 let cssClass = '', icon = '';
+                 if (type === 'good') {
+                     cssClass = 'result-good'; icon = `<svg class="w-6 h-6 mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>`;
+                 } else if (type === 'warning') {
+                     cssClass = 'result-warning'; icon = `<svg class="w-6 h-6 mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>`;
+                 } else {
+                     cssClass = 'result-bad'; icon = `<svg class="w-6 h-6 mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>`;
+                 }
+                 return `<div class="${cssClass} p-4 mb-4 rounded-lg flex items-start shadow-sm"> ${icon} <div> <h4 class="font-bold">${name}</h4> <p>${message}</p> </div> </div>`;
+            }
+        } 
+    });
+</script>
+
+</body>
+</html>
+
