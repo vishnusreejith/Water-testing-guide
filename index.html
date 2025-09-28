@@ -37,6 +37,7 @@
             box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.05), 0 1px 2px -1px rgb(0 0 0 / 0.05);
             transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
             border: 1px solid #e5e7eb;
+            overflow: hidden; /* For banner animation */
         }
         .info-card:hover { transform: translateY(-5px); box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1); }
         .result-good { color: #15803d; background-color: #f0fdf4; border-left: 4px solid #22c55e; }
@@ -44,11 +45,11 @@
         .result-bad { color: #b91c1c; background-color: #fef2f2; border-left: 4px solid #ef4444; }
         
         .accordion-header { cursor: pointer; transition: background-color 0.2s; border-radius: 0.375rem; }
-        .accordion-header:hover { background-color: #f8fafc; }
-        .accordion-content { max-height: 0; overflow: hidden; transition: max-height 0.4s ease-in-out; }
-        .accordion-item.active .accordion-content { max-height: 600px; }
-        .accordion-item.active .accordion-header { background-color: #eff6ff; }
-        .accordion-item.active .accordion-arrow { transform: rotate(180deg); color: #2563eb;}
+        .accordion-header:hover { background-color: #f0fdf4; }
+        .accordion-content { max-height: 0; overflow: hidden; transition: max-height 0.4s ease-in-out, padding 0.4s ease-in-out; padding-top: 0; padding-bottom: 0; }
+        .accordion-item.active .accordion-content { max-height: 600px; padding-top: 1rem; padding-bottom: 1rem; }
+        .accordion-item.active .accordion-header { background-color: #dcfce7; }
+        .accordion-item.active .accordion-arrow { transform: rotate(180deg); color: #16a34a;}
         .accordion-arrow { transition: transform 0.3s, color 0.3s; }
 
         @keyframes fadeIn { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
@@ -57,6 +58,37 @@
 
         .animated-icon { animation: icon-pop-in 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; opacity: 0; transform: scale(0.5); }
         @keyframes icon-pop-in { to { opacity: 1; transform: scale(1); } }
+
+        .card-banner {
+            height: 80px;
+            background-size: cover;
+            background-position: center;
+            border-radius: 0.75rem 0.75rem 0 0;
+            margin: -1.5rem -1.5rem 1.5rem -1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            animation: slideInBanner 0.6s ease-out forwards;
+            transform: translateY(-100%);
+        }
+        @keyframes slideInBanner {
+            to { transform: translateY(0); }
+        }
+        .content-section.active .card-banner { animation: slideInBanner 0.6s ease-out forwards; }
+
+        .accordion-icon {
+            transition: transform 0.3s ease-in-out, opacity 0.3s;
+        }
+        .accordion-item.active .accordion-icon {
+            transform: scale(1.1) rotate(10deg);
+        }
+        .sampling-viz {
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeIn 0.5s ease-out forwards;
+        }
+
     </style>
 </head>
 <body class="text-gray-800">
@@ -67,7 +99,7 @@
             <svg class="w-24 h-24 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"></path></svg>
         </div>
         <h1 class="text-5xl md:text-7xl font-bold text-white mb-4" style="animation: text-pop-in 1s ease-out;">Water Testing Guide</h1>
-        <p class="text-lg md:text-xl max-w-2xl mb-8" style="animation: text-pop-in 1.2s ease-out;">A resource for ensuring safe and clean well water.</p>
+        <p class="text-lg md:text-xl max-w-2xl mb-8" style="animation: text-pop-in 1.2s ease-out;">Your complete resource for ensuring safe and clean well water.</p>
         <button id="start-btn" class="bg-white text-blue-600 font-bold text-xl py-3 px-8 rounded-full shadow-lg hover:bg-gray-100 transform hover:scale-110 transition-transform duration-300" style="animation: text-pop-in 1.4s ease-out;">
             Get Started
         </button>
@@ -235,27 +267,86 @@
                 <h2 class="text-3xl font-bold mb-8 text-center">Proper Sample Collection Procedures</h2>
                 <div class="max-w-4xl mx-auto space-y-8">
                     <div class="info-card">
-                        <div class="flex items-center mb-3">
-                            <div class="p-2 bg-green-100 rounded-full mr-4"><svg class="w-6 h-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"></path></svg></div>
-                            <h3 class="font-bold text-2xl text-gray-800">General Sampling Protocol</h3>
+                        <div class="card-banner" style="background-image: linear-gradient(to right, rgba(34, 197, 94, 0.8), rgba(22, 163, 74, 0.9)), url('https://placehold.co/800x100/22c55e/ffffff?text=+)');">
+                            <h3 class="font-bold text-2xl text-white drop-shadow-md">General Sampling Protocol</h3>
                         </div>
                         <p class="mb-4">Following these steps is critical for accurate results. Always wear clean gloves when handling sample containers.</p>
                         <ol class="list-decimal list-inside space-y-3">
                             <li>Obtain a sample collection kit from a certified laboratory. It will contain the correct bottles and preservatives.</li>
                             <li>Select a cold water, non-swivel faucet for sampling. Remove any aerators, screens, or hoses. The bathtub faucet is often a good choice.</li>
+                            <li>Select a well-mixed zone. For rivers or streams, collect from the middle of the water body at mid-depth if possible. Avoid areas of turbulence.</li>
                             <li>Flush the water line by running cold water at full flow for 3-5 minutes, or until the water temperature stabilizes. <strong>(Important Exception: Do NOT flush for Lead & Copper "first-draw" samples).</strong></li>
-                            <li>Reduce the water flow to a gentle, non-splashing stream about the width of a pencil.</li>
-                            <li>Follow the specific instructions for each analyte below. Do not touch the inside of the bottle or cap.</li>
+                            <li>Reduce the water flow to a gentle, non-splashing stream. For most organic and inorganic analyses, leave about 1% air space for mixing. For VOCs, fill the container completely with no air bubbles.</li>
                             <li>Tightly cap each bottle immediately after collection.</li>
                             <li>Label each bottle clearly and complete the chain of custody form provided by the lab.</li>
                             <li>Place samples in a cooler with ice immediately. Deliver to the laboratory within the specified holding times.</li>
                         </ol>
                     </div>
+
+                     <div class="info-card">
+                        <div class="card-banner" style="background-image: linear-gradient(to right, rgba(34, 197, 94, 0.8), rgba(22, 163, 74, 0.9)), url('https://placehold.co/800x100/16a34a/ffffff?text=+)'); animation-delay: 0.1s;">
+                            <h3 class="font-bold text-2xl text-white drop-shadow-md">Types of Sampling</h3>
+                        </div>
+                        <div class="space-y-6 mt-4">
+                           <div class="sampling-viz flex items-start md:items-center">
+                                <svg class="w-24 h-24 text-green-600 mr-4 flex-shrink-0" viewBox="0 0 100 100">
+                                    <path d="M20,70 Q30,50 50,60 T80,70 L80,80 L20,80 Z" fill="none" stroke="#3b82f6" stroke-width="2"/>
+                                    <path d="M50,60 L50,40" stroke="#4ade80" stroke-width="2" stroke-dasharray="4 2"/>
+                                    <rect x="45" y="20" width="10" height="20" rx="2" fill="#a78bfa" />
+                                    <rect x="42" y="18" width="16" height="4" rx="1" fill="#818cf8"/>
+                                </svg>
+                                <div>
+                                    <h4 class="font-bold text-lg">Grab Sampling</h4>
+                                    <p>A single sample collected at a specific time and place. Used when the water source is consistent (e.g., groundwater) or to capture conditions at a specific moment.</p>
+                                </div>
+                           </div>
+                           <div class="sampling-viz flex items-start md:items-center" style="animation-delay: 0.2s;">
+                               <svg class="w-24 h-24 text-green-600 mr-4 flex-shrink-0" viewBox="0 0 100 100">
+                                    <path d="M20,70 Q30,50 50,60 T80,70 L80,80 L20,80 Z" fill="none" stroke="#3b82f6" stroke-width="2"/>
+                                    <path d="M30,65 L30,45" stroke="#4ade80" stroke-width="1.5" stroke-dasharray="3 2"/>
+                                    <rect x="25" y="25" width="10" height="20" rx="2" fill="#a78bfa" opacity="0.6"/>
+                                    <rect x="22" y="23" width="16" height="4" rx="1" fill="#818cf8" opacity="0.6"/>
+                                    <path d="M50,60 L50,40" stroke="#4ade80" stroke-width="1.5" stroke-dasharray="3 2"/>
+                                    <rect x="45" y="20" width="10" height="20" rx="2" fill="#a78bfa" opacity="0.6"/>
+                                    <rect x="42" y="18" width="16" height="4" rx="1" fill="#818cf8" opacity="0.6"/>
+                                     <path d="M70,65 L70,45" stroke="#4ade80" stroke-width="1.5" stroke-dasharray="3 2"/>
+                                    <rect x="65" y="25" width="10" height="20" rx="2" fill="#a78bfa" opacity="0.6"/>
+                                    <rect x="62" y="23" width="16" height="4" rx="1" fill="#818cf8" opacity="0.6"/>
+                                    <path d="M30,25 Q40,15 50,20 T70,25" fill="none" stroke="#f59e0b" stroke-width="2"/>
+                                    <path d="M70,25 L80,20 L80,30 Z" fill="#f59e0b" />
+                               </svg>
+                                <div>
+                                    <h4 class="font-bold text-lg">Composite Sampling</h4>
+                                    <p>A mixture of grab samples collected at the same point over a period of time. This gives an average composition. Not suitable for parameters that change quickly, like bacteria or pH.</p>
+                                </div>
+                           </div>
+                           <div class="sampling-viz flex items-start md:items-center" style="animation-delay: 0.4s;">
+                               <svg class="w-24 h-24 text-green-600 mr-4 flex-shrink-0" viewBox="0 0 100 100">
+                                   <path d="M10,70 Q30,50 50,60 T90,70 L90,80 L10,80 Z" fill="#3b82f6" fill-opacity="0.2"/>
+                                   <path d="M10,70 Q30,50 50,60 T90,70" fill="none" stroke="#3b82f6" stroke-width="2"/>
+                                   <path d="M25,68 L25,48" stroke="#4ade80" stroke-width="1.5" stroke-dasharray="3 2"/>
+                                   <rect x="20" y="28" width="10" height="20" rx="2" fill="#a78bfa" opacity="0.6"/>
+                                   <rect x="17" y="26" width="16" height="4" rx="1" fill="#818cf8" opacity="0.6"/>
+                                   <path d="M50,60 L50,40" stroke="#4ade80" stroke-width="1.5" stroke-dasharray="3 2"/>
+                                   <rect x="45" y="20" width="10" height="20" rx="2" fill="#a78bfa" opacity="0.6"/>
+                                   <rect x="42" y="18" width="16" height="4" rx="1" fill="#818cf8" opacity="0.6"/>
+                                   <path d="M75,68 L75,48" stroke="#4ade80" stroke-width="1.5" stroke-dasharray="3 2"/>
+                                   <rect x="70" y="28" width="10" height="20" rx="2" fill="#a78bfa" opacity="0.6"/>
+                                   <rect x="67" y="26" width="16" height="4" rx="1" fill="#818cf8" opacity="0.6"/>
+                                    <path d="M25,28 Q50,15 75,28" fill="none" stroke="#f59e0b" stroke-width="2"/>
+                                    <path d="M75,28 L85,23 L85,33 Z" fill="#f59e0b" />
+                               </svg>
+                                <div>
+                                    <h4 class="font-bold text-lg">Integrated Sampling</h4>
+                                    <p>A mixture of grab samples collected from different points simultaneously (e.g., at different depths and widths of a river). This provides a representative sample of a heterogeneous water body.</p>
+                                </div>
+                           </div>
+                        </div>
+                    </div>
                     
                     <div class="info-card">
-                        <div class="flex items-center mb-3">
-                            <div class="p-2 bg-green-100 rounded-full mr-4"><svg class="w-6 h-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 13l-7 7-7-7m14-8l-7 7-7-7"></path></svg></div>
-                            <h3 class="font-bold text-2xl text-gray-800">Specific Collection Instructions</h3>
+                        <div class="card-banner" style="background-image: linear-gradient(to right, rgba(34, 197, 94, 0.8), rgba(22, 163, 74, 0.9)), url('https://placehold.co/800x100/15803d/ffffff?text=+)'); animation-delay: 0.2s;">
+                           <h3 class="font-bold text-2xl text-white drop-shadow-md">Specific Collection Instructions</h3>
                         </div>
                         <div id="accordion-container" class="space-y-2 mt-4"></div>
                     </div>
@@ -385,33 +476,45 @@
         const instructionsData = {
             bacteria: { 
                 title: 'Total Coliform & E. coli', 
-                bottle: 'Sterile 125mL plastic bottle containing Sodium Thiosulfate (preservative for chlorinated water).', 
-                procedure: 'Do NOT rinse the bottle. Open the bottle aseptically just before sampling and do not set the cap down or touch the inside. Fill to the 100mL line, leaving a one-inch headspace for mixing. Cap immediately.', 
-                holding: 'Maximum 30 hours. Must be kept cool (below 10°C) during transit, but not frozen.' 
+                icon: `<svg class="w-8 h-8 text-blue-500 accordion-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v4.517l1.557 1.557A4 4 0 0113 18H5a4 4 0 011.943-3.443L8 12.983V5l-1-1z"></path></svg>`,
+                bottle: 'Sterile 125mL plastic bottle with Sodium Thiosulfate.', 
+                procedure: 'Do NOT rinse. Aseptically open bottle, fill to 100mL line leaving headspace, and cap immediately.', 
+                holding: 'Cool to < 10°C. Max 30 hours.' 
             },
             metals: { 
-                title: 'Metals (Lead, Copper, Arsenic, etc.)', 
-                bottle: '1000mL wide-mouth plastic bottle.', 
-                procedure: '<strong>For Lead/Copper:</strong> Use a "first-draw" sample. The water must be stagnant in the pipes for at least 6 hours (e.g., first thing in the morning). Do NOT flush the tap. Do NOT remove the aerator. <br><strong>For Other Metals (Arsenic, etc.):</strong> Flush the cold water tap for 3-5 minutes before collecting the sample. If bottle does not contain preservative, rinse it three times with sample water before filling.', 
-                holding: '6 months if preserved with Nitric Acid (to pH <2). If unpreserved, must be delivered to lab for preservation within 14 days.' 
+                title: 'Metals (Cr, Ni, Lead)', 
+                icon: `<svg class="w-8 h-8 text-yellow-500 accordion-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9V3m0 18a9 9 0 009-9m-9 9a9 9 0 00-9-9"></path></svg>`,
+                bottle: '1000mL plastic or hard borosilicate glass.', 
+                procedure: '<strong>Lead:</strong> First-draw, stagnant for 6+ hours, do not flush. <br><strong>Other Metals (Cr, Ni, etc.):</strong> Flush tap 3-5 mins. Preserve with conc. Nitric Acid (HNO₃) to pH < 2.', 
+                holding: '6 months (if acidified).' 
             },
-            vocs: { 
-                title: 'Volatile Organic Compounds (VOCs)', 
-                bottle: 'Two 40mL glass VOA (Volatile Organic Analysis) vials with Teflon septum caps.', 
-                procedure: 'Vials contain a preservative (usually HCl); do NOT rinse. Fill vials slowly by letting water flow down the inside to minimize aeration. Fill until the water forms a convex meniscus (a dome) above the rim. Carefully screw the cap on to avoid trapping air. Invert the vial and tap it to ensure NO air bubbles are present. If bubbles exist, uncap, add more water, and reseal. Collect two vials per location.', 
-                holding: '14 days. Must be kept cool (≤ 4°C) and protected from light.' 
+             vocs: { 
+                title: 'Volatile Organic Compounds (VOCs)',
+                icon: `<svg class="w-8 h-8 text-purple-500 accordion-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>`,
+                bottle: 'Two 40mL amber glass VOA vials with Teflon septum caps.', 
+                procedure: 'Vials contain preservative (HCl). Do NOT rinse. Fill slowly to form a convex meniscus. Cap carefully to ensure NO air bubbles.', 
+                holding: 'Cool to ≤ 4°C. Max 14 days.' 
+            },
+            pesticides: {
+                title: 'Pesticides & PAHs',
+                icon: `<svg class="w-8 h-8 text-lime-500 accordion-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h.5A2.5 2.5 0 0020 5.5V3.935m-14 0A10.003 10.003 0 0112 2a10.003 10.003 0 017 1.935M5.5 13a2.5 2.5 0 00-2.5 2.5V17h10v-1.5a2.5 2.5 0 00-2.5-2.5h-5z"></path></svg>`,
+                bottle: '1000mL amber glass bottle with TFE-lined cap.',
+                procedure: 'Fill bottle completely with no air gap. If residual chlorine is present, add 80mg sodium thiosulfate per liter.',
+                holding: 'Cool to < 6°C. Extract within 7 days.'
             },
             nutrients: { 
-                title: 'Nutrients (Nitrates, Phosphates, etc.)', 
-                bottle: 'Plastic or glass bottle (typically 250mL).', 
-                procedure: 'If bottle is unpreserved, rinse it and the cap three times with the sample water before filling. Fill to within one to two inches from the top.', 
-                holding: '48 hours if unpreserved and kept cool (≤ 4°C). 28 days if preserved with Sulfuric Acid (H₂SO₄).' 
+                title: 'General Chemistry & Nutrients', 
+                icon: `<svg class="w-8 h-8 text-teal-500 accordion-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>`,
+                bottle: '500mL plastic (P) or glass (G) bottle.', 
+                procedure: 'Rinse container 3 times with sample water before filling. Leave ~1% air space for mixing.', 
+                holding: 'Varies. Refrigerate. <br><strong>Alkalinity/Acidity:</strong> 24h. <br><strong>Nitrate:</strong> 48h. <br><strong>COD:</strong> 7 days (if preserved with H₂SO₄).' 
             },
             pam: { 
                 title: 'Naegleria fowleri (PAM)',
-                bottle: 'Varies based on laboratory method. Testing is highly specialized.',
-                procedure: 'Testing for <em>Naegleria fowleri</em> is not a routine procedure for homeowners and requires specialized laboratory techniques (e.g., PCR, culture). If you have a specific concern due to water temperature consistently above 80°F (27°C) and a known risk in your area, contact your local or state public health department. They can provide guidance on whether testing is warranted and arrange for proper sample collection by trained personnel.',
-                holding: 'Prevention through proper well maintenance and disinfection is the primary strategy. Testing is typically only performed as part of a public health investigation.'
+                icon: `<svg class="w-8 h-8 text-red-500 accordion-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>`,
+                bottle: 'Varies. Testing is highly specialized.',
+                procedure: 'Not a routine homeowner test. Requires specialized lab techniques. Contact your local public health department if you have a specific concern (e.g., water temp > 80°F/27°C and local risk).',
+                holding: 'Prevention is key. Testing is usually part of a public health investigation.'
             },
         };
 
@@ -423,14 +526,17 @@
                 item.classList.add('accordion-item', 'border', 'border-gray-200', 'rounded-lg', 'overflow-hidden');
                 item.innerHTML = `
                     <div class="accordion-header flex justify-between items-center p-4">
-                        <h4 class="font-semibold text-lg text-gray-700">${data.title}</h4>
-                        <svg class="w-6 h-6 accordion-arrow text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        <div class="flex items-center">
+                           ${data.icon}
+                           <h4 class="font-semibold text-lg text-gray-700 ml-4">${data.title}</h4>
+                        </div>
+                        <svg class="w-6 h-6 accordion-arrow text-gray-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                     </div>
                     <div class="accordion-content px-4">
-                        <div class="py-4 border-t border-gray-200 space-y-3 text-gray-600">
-                            <p><strong><span class="font-medium text-gray-800">Bottle:</span></strong> ${data.bottle}</p>
+                        <div class="border-t border-gray-200 space-y-3 text-gray-600 pl-12">
+                            <p><strong><span class="font-medium text-gray-800">Container:</span></strong> ${data.bottle}</p>
                             <p><strong><span class="font-medium text-gray-800">Procedure:</span></strong> ${data.procedure}</p>
-                            <p><strong><span class="font-medium text-gray-800">Holding Time / Storage:</span></strong> ${data.holding}</p>
+                            <p><strong><span class="font-medium text-gray-800">Preservation / Holding Time:</span></strong> ${data.holding}</p>
                         </div>
                     </div>
                 `;
@@ -542,5 +648,7 @@
 
 </body>
 </html>
+
+
 
 
